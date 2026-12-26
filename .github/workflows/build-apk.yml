@@ -3,6 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [ main, master ]
+    paths-ignore: [ 'maytinh/**', '.github/workflows/build-maytinh.yml' ]
   workflow_dispatch:
 
 permissions:
