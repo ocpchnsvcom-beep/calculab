@@ -424,7 +424,7 @@ export const ScientificCalculator: React.FC<ScientificCalculatorProps> = ({
               />
             </div>
 
-            <div className="flex items-end justify-between gap-4 min-h-[3rem]">
+            <div className="flex flex-col justify-end gap-1 min-h-[3rem]">
               <div className="text-xs font-mono text-rose-600 dark:text-rose-400">
                 {errorMsg || (
                   liveEval !== null && expression.trim()
@@ -433,7 +433,7 @@ export const ScientificCalculator: React.FC<ScientificCalculatorProps> = ({
                 )}
               </div>
               <div
-                className={`font-mono font-bold tracking-tight text-right text-slate-900 dark:text-white truncate ${displayFontSize}`}
+                className={`font-mono font-bold tracking-tight text-right text-slate-900 dark:text-white break-all ${displayFontSize}`}
                 title={lastResult}
               >
                 {lastResult}
