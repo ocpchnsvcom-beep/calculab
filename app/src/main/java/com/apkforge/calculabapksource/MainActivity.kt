@@ -164,6 +164,7 @@ class MainActivity : AppCompatActivity() {
             setBackgroundColor(Color.parseColor("#0F172A"))
             settings.apply {
                 javaScriptEnabled = true
+                textZoom = 118 // chữ to hơn
                 domStorageEnabled = true
                 databaseEnabled = true
                 mediaPlaybackRequiresUserGesture = false

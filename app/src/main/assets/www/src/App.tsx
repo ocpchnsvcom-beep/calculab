@@ -486,7 +486,7 @@ function CalcuLabWorkspace() {
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-[#090D16] text-slate-900 dark:text-slate-100">
       {/* Top Bar Contract: Exactly 3 zones separated by gap-8 */}
       <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#0E1422]/95 backdrop-blur-xs border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 min-h-14 flex flex-wrap items-center justify-between gap-x-4">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
