@@ -506,7 +506,7 @@ export const ScientificCalculator: React.FC<ScientificCalculatorProps> = ({
                     key={btn.label}
                     type="button"
                     onClick={() => insertToken(btn.token)}
-                    className={`${item.label === 'log₁₀' ? 'key-log ' : ''}${densityPadding} rounded-lg font-mono font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-[0.98] transition-all`}
+                    className={`${btn.label === 'log₁₀' ? 'key-log ' : ''}${densityPadding} rounded-lg font-mono font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-[0.98] transition-all`}
                   >
                     {btn.label}
                   </button>
