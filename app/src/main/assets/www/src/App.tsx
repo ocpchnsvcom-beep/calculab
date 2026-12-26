@@ -83,6 +83,9 @@ function readLocal<T>(key: string, fallback: T): T {
   }
 }
 
+// Tạm ẩn đăng nhập/đồng bộ đám mây; đổi thành true để hiện lại
+const SHOW_CLOUD = false;
+
 function CalcuLabWorkspace() {
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('calculator');
   const [preferences, setPreferences] = useState<UserPreferences>(() => ({
@@ -465,6 +468,7 @@ function CalcuLabWorkspace() {
       </header>
 
       {/* Workspace Utility Toolbar */}
+      {SHOW_CLOUD && (
       <div className="border-b border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-[#0B101C]/70">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
           {/* Sync Metadata */}
@@ -567,6 +571,7 @@ function CalcuLabWorkspace() {
           </div>
         </div>
       </div>
+      )}
 
       {/* Main Content Viewport */}
       <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6">
@@ -673,8 +678,12 @@ function CalcuLabWorkspace() {
       {/* Quiet Footer */}
       <footer className="border-t border-slate-200 dark:border-slate-800 py-4 px-6 text-center text-xs text-slate-500 dark:text-slate-500">
         {t.appName}
-        <span aria-hidden="true"> · </span>
-        {!user ? t.auth.signInPrompt : t.auth.cloudSynced}
+        {SHOW_CLOUD && (
+          <>
+            <span aria-hidden="true"> · </span>
+            {!user ? t.auth.signInPrompt : t.auth.cloudSynced}
+          </>
+        )}
       </footer>
 
       {/* Bottom Bar: language, theme, customize */}
