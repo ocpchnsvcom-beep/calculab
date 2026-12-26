@@ -407,7 +407,7 @@ export const ScientificCalculator: React.FC<ScientificCalculatorProps> = ({
       ) : (
         <>
           {/* Display Screen */}
-          <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-[#0B101C] space-y-3">
+          <div className="calc-display p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-[#0B101C] space-y-3">
             <div className="flex items-center gap-2">
               <input
                 ref={inputRef}
@@ -484,7 +484,7 @@ export const ScientificCalculator: React.FC<ScientificCalculatorProps> = ({
           </div>
 
           {/* Keypad Grid */}
-          <div className="p-4 space-y-2.5">
+          <div className="keypad p-4 space-y-2.5">
             {preferences.keypadMode === 'scientific' && (
               <div className="grid grid-cols-5 gap-2">
                 <button
@@ -506,7 +506,7 @@ export const ScientificCalculator: React.FC<ScientificCalculatorProps> = ({
                     key={btn.label}
                     type="button"
                     onClick={() => insertToken(btn.token)}
-                    className={`${densityPadding} rounded-lg font-mono font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-[0.98] transition-all`}
+                    className={`${item.label === 'log₁₀' ? 'key-log ' : ''}${densityPadding} rounded-lg font-mono font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-[0.98] transition-all`}
                   >
                     {btn.label}
                   </button>
