@@ -616,10 +616,10 @@ export const ScientificCalculator: React.FC<ScientificCalculatorProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => insertToken('x')}
+                onClick={() => insertToken(preferences.keypadMode === 'scientific' ? 'x' : '00')}
                 className={`${densityPadding} rounded-lg font-mono font-semibold text-base border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-[0.98] transition-all`}
               >
-                x
+                {preferences.keypadMode === 'scientific' ? 'x' : '00'}
               </button>
               <button
                 type="button"

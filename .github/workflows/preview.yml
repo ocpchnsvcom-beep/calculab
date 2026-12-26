@@ -25,7 +25,7 @@ jobs:
           (async () => {
             const b = await chromium.launch();
             const p = await b.newPage({ viewport: { width: 360, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'vi-VN', colorScheme: 'light' });
-            await p.addInitScript(() => localStorage.setItem('calculab_prefs_v1', JSON.stringify({ theme: 'light' })));
+            await p.addInitScript(() => localStorage.setItem('calculab_prefs_v1', JSON.stringify({ theme: 'light', keypadMode: 'standard' })));
             await p.goto('http://localhost:8000/app.html');
             await p.waitForSelector('header');
             await p.waitForTimeout(3000);
@@ -35,6 +35,15 @@ jobs:
               for (const [e, s] of list) e.style && (e.style.fontSize = s * 1.18 + 'px');
             });
             await p.waitForTimeout(500);
+            const tap = async (keys) => { for (const k of keys) await p.locator('.keypad button').filter({ hasText: new RegExp('^' + k.replace(/[.+*?^$()]/g, '\\$&') + '$') }).first().click(); };
+            const eq = () => p.locator('.keypad button').filter({ hasText: '=' }).click();
+            const results = [];
+            for (const [name, keys] of [['cong', [...'12573','+',...'56262']], ['tru', [...'900','-','1']], ['nhan', [...'12573','×',...'56262']], ['chia', [...'10','÷','4']], ['00', ['5','00']]]) {
+              await tap(['AC']); await tap(keys); await eq(); await p.waitForTimeout(400);
+              results.push(name + ' => ' + (await p.locator('.calc-display').innerText()).replace(/\n/g, ' | '));
+            }
+            require('fs').writeFileSync('/tmp/results.txt', results.join('\n'));
+            await tap(['AC']); await tap([...'12573','×',...'56262']); await eq(); await p.waitForTimeout(400);
             await p.screenshot({ path: '/tmp/screen.png' });
             await p.screenshot({ path: '/tmp/full.png', fullPage: true });
             await b.close();
@@ -43,6 +52,6 @@ jobs:
           node shot.js
       - name: Push screenshots
         run: |
-          mkdir /tmp/out && cp /tmp/screen.png /tmp/full.png /tmp/out/ && cd /tmp/out
+          mkdir /tmp/out && cp /tmp/screen.png /tmp/full.png /tmp/results.txt /tmp/out/ && cd /tmp/out
           git init -q -b preview-shots && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm shots
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-shots
