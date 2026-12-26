@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Default Cobalt calibrated accent */
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: rgba(37, 99, 235, 0.11);
+    --accent-border: rgba(37, 99, 235, 0.32);
+    --accent-fg: #ffffff;
+  }
+
+  [data-accent="cobalt"] {
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: rgba(37, 99, 235, 0.11);
+    --accent-border: rgba(37, 99, 235, 0.34);
+    --accent-fg: #ffffff;
+  }
+
+  [data-accent="cyan"] {
+    --accent: #0891b2;
+    --accent-hover: #0e7490;
+    --accent-soft: rgba(8, 145, 178, 0.12);
+    --accent-border: rgba(8, 145, 178, 0.35);
+    --accent-fg: #ffffff;
+  }
+
+  [data-accent="emerald"] {
+    --accent: #059669;
+    --accent-hover: #047857;
+    --accent-soft: rgba(5, 150, 105, 0.12);
+    --accent-border: rgba(5, 150, 105, 0.35);
+    --accent-fg: #ffffff;
+  }
+
+  [data-accent="amber"] {
+    --accent: #d97706;
+    --accent-hover: #b45309;
+    --accent-soft: rgba(217, 119, 6, 0.13);
+    --accent-border: rgba(217, 119, 6, 0.36);
+    --accent-fg: #ffffff;
+  }
+
+  [data-accent="rose"] {
+    --accent: #e11d48;
+    --accent-hover: #be123c;
+    --accent-soft: rgba(225, 29, 72, 0.12);
+    --accent-border: rgba(225, 29, 72, 0.35);
+    --accent-fg: #ffffff;
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.accent-bg {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+.accent-bg:hover {
+  background-color: var(--accent-hover);
+}
+.accent-text {
+  color: var(--accent);
+}
+.accent-soft {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+.accent-border {
+  border-color: var(--accent-border);
+}
+.accent-ring:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 3px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.4);
+}

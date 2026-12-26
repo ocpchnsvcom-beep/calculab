@@ -1,0 +1,210 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function hasParentUser(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId)) &&
+        get(/databases/$(database)/documents/users/$(userId)).data.ownerId == request.auth.uid;
+    }
+
+    // Validation Blueprints
+    function isValidUserSettings(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'theme', 'accent', 'language', 'angleUnit',
+          'keypadMode', 'layoutMode', 'density', 'fontSize',
+          'precision', 'notation', 'soundEnabled', 'livePreview',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'theme', 'accent', 'language', 'angleUnit',
+          'keypadMode', 'layoutMode', 'density', 'fontSize',
+          'precision', 'notation', 'soundEnabled', 'livePreview',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid && data.ownerId == userId &&
+        data.theme is string && data.theme.size() <= 16 &&
+        data.theme in ['light', 'dark', 'system'] &&
+        data.accent is string && data.accent.size() <= 16 &&
+        data.accent in ['cobalt', 'cyan', 'emerald', 'amber', 'rose'] &&
+        data.language is string && data.language.size() <= 8 &&
+        data.language in ['vi', 'en', 'ja', 'fr', 'es'] &&
+        data.angleUnit is string && data.angleUnit.size() <= 8 &&
+        data.angleUnit in ['DEG', 'RAD', 'GRAD'] &&
+        data.keypadMode is string && data.keypadMode.size() <= 16 &&
+        data.keypadMode in ['standard', 'scientific', 'programmer'] &&
+        data.layoutMode is string && data.layoutMode.size() <= 16 &&
+        data.layoutMode in ['split', 'focus', 'studio'] &&
+        data.density is string && data.density.size() <= 16 &&
+        data.density in ['compact', 'comfortable', 'spacious'] &&
+        data.fontSize is string && data.fontSize.size() <= 8 &&
+        data.fontSize in ['sm', 'md', 'lg'] &&
+        data.precision is int && data.precision >= 2 && data.precision <= 12 &&
+        data.notation is string && data.notation.size() <= 16 &&
+        data.notation in ['auto', 'fixed', 'exponential'] &&
+        data.soundEnabled is bool &&
+        data.livePreview is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCalculation(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'expression', 'result', 'category',
+          'angleUnit', 'note', 'pinned', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'expression', 'result', 'category',
+          'angleUnit', 'note', 'pinned', 'createdAt', 'updatedAt'
+        ]) &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid && data.ownerId == userId &&
+        data.expression is string && data.expression.size() >= 1 && data.expression.size() <= 500 &&
+        data.result is string && data.result.size() >= 1 && data.result.size() <= 200 &&
+        data.category is string && data.category.size() <= 24 &&
+        data.category in ['basic', 'scientific', 'calculus', 'programmer'] &&
+        data.angleUnit is string && data.angleUnit.size() <= 8 &&
+        data.angleUnit in ['DEG', 'RAD', 'GRAD'] &&
+        data.note is string && data.note.size() <= 300 &&
+        data.pinned is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidGraphFunction(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'label', 'expression', 'color',
+          'visible', 'showDerivative', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'label', 'expression', 'color',
+          'visible', 'showDerivative', 'createdAt', 'updatedAt'
+        ]) &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid && data.ownerId == userId &&
+        data.label is string && data.label.size() >= 1 && data.label.size() <= 60 &&
+        data.expression is string && data.expression.size() >= 1 && data.expression.size() <= 300 &&
+        data.color is string && data.color.size() <= 16 && data.color.matches('^#[0-9a-fA-F]{6}$') &&
+        data.visible is bool &&
+        data.showDerivative is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Collection: /users/{userId}
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isVerifiedUser() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserSettings(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserSettings(incoming(), userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'theme', 'accent', 'language', 'angleUnit',
+            'keypadMode', 'layoutMode', 'density', 'fontSize',
+            'precision', 'notation', 'soundEnabled', 'livePreview', 'updatedAt'
+          ])
+        );
+      allow delete: if isVerifiedUser() && isOwner(userId) && isValidId(userId);
+
+      // Subcollection: /users/{userId}/calculations/{calcId}
+      match /calculations/{calcId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(calcId) &&
+          existing().ownerId == request.auth.uid;
+        allow list: if isOwner(userId) && isValidId(userId) &&
+          existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(calcId) &&
+          isValidCalculation(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          hasParentUser(userId);
+        allow update: if isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(calcId) &&
+          isValidCalculation(incoming(), userId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          hasParentUser(userId) && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['pinned', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['note', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['note', 'pinned', 'updatedAt'])
+          );
+        allow delete: if isVerifiedUser() && isOwner(userId) && isValidId(userId) && isValidId(calcId) &&
+          existing().ownerId == request.auth.uid;
+      }
+
+      // Subcollection: /users/{userId}/graphs/{graphId}
+      match /graphs/{graphId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(graphId) &&
+          existing().ownerId == request.auth.uid;
+        allow list: if isOwner(userId) && isValidId(userId) &&
+          existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(graphId) &&
+          isValidGraphFunction(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          hasParentUser(userId);
+        allow update: if isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(graphId) &&
+          isValidGraphFunction(incoming(), userId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          hasParentUser(userId) && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['label', 'expression', 'color', 'visible', 'showDerivative', 'updatedAt'])
+          );
+        allow delete: if isVerifiedUser() && isOwner(userId) && isValidId(userId) && isValidId(graphId) &&
+          existing().ownerId == request.auth.uid;
+      }
+    }
+  }
+}

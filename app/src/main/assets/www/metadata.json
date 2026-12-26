@@ -1,0 +1,8 @@
+{
+  "name": "CalcuLab",
+  "description": "Máy tính khoa học hiện đại tích hợp đồ thị trực quan, AI giải toán nâng cao, xuất báo cáo PDF, đa ngôn ngữ và đồng bộ đám mây.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

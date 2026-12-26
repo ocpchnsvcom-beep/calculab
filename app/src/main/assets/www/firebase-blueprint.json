@@ -1,0 +1,220 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "User workspace preferences and UI customization synced across devices.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated user UID."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark", "system"],
+          "maxLength": 16
+        },
+        "accent": {
+          "type": "string",
+          "enum": ["cobalt", "cyan", "emerald", "amber", "rose"],
+          "maxLength": 16
+        },
+        "language": {
+          "type": "string",
+          "enum": ["vi", "en", "ja", "fr", "es"],
+          "maxLength": 8
+        },
+        "angleUnit": {
+          "type": "string",
+          "enum": ["DEG", "RAD", "GRAD"],
+          "maxLength": 8
+        },
+        "keypadMode": {
+          "type": "string",
+          "enum": ["standard", "scientific", "programmer"],
+          "maxLength": 16
+        },
+        "layoutMode": {
+          "type": "string",
+          "enum": ["split", "focus", "studio"],
+          "maxLength": 16
+        },
+        "density": {
+          "type": "string",
+          "enum": ["compact", "comfortable", "spacious"],
+          "maxLength": 16
+        },
+        "fontSize": {
+          "type": "string",
+          "enum": ["sm", "md", "lg"],
+          "maxLength": 8
+        },
+        "precision": {
+          "type": "integer",
+          "description": "Decimal places between 2 and 12."
+        },
+        "notation": {
+          "type": "string",
+          "enum": ["auto", "fixed", "exponential"],
+          "maxLength": 16
+        },
+        "soundEnabled": {
+          "type": "boolean"
+        },
+        "livePreview": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "theme",
+        "accent",
+        "language",
+        "angleUnit",
+        "keypadMode",
+        "layoutMode",
+        "density",
+        "fontSize",
+        "precision",
+        "notation",
+        "soundEnabled",
+        "livePreview",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CalculationEntry": {
+      "title": "CalculationEntry",
+      "description": "A scientific or standard calculation saved to user history.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "expression": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "result": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "enum": ["basic", "scientific", "calculus", "programmer"],
+          "maxLength": 24
+        },
+        "angleUnit": {
+          "type": "string",
+          "enum": ["DEG", "RAD", "GRAD"],
+          "maxLength": 8
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "expression",
+        "result",
+        "category",
+        "angleUnit",
+        "note",
+        "pinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GraphFunction": {
+      "title": "GraphFunction",
+      "description": "A mathematical function plotted in the visual graphing studio.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "expression": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "color": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "showDerivative": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "label",
+        "expression",
+        "color",
+        "visible",
+        "showDerivative",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Owner-only user customization and sync settings."
+    },
+    "/users/{userId}/calculations/{calcId}": {
+      "schema": { "$ref": "#/entities/CalculationEntry" },
+      "description": "Owner-only calculation history entries."
+    },
+    "/users/{userId}/graphs/{graphId}": {
+      "schema": { "$ref": "#/entities/GraphFunction" },
+      "description": "Owner-only saved graph functions."
+    }
+  }
+}
