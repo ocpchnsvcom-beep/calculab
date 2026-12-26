@@ -1,0 +1,5 @@
+cong => = 68835 | 68835 | MC | MR | M+ | M- | ANS | Sao chép | Vẽ đồ thị
+tru => = 899 | 899 | MC | MR | M+ | M- | ANS | Sao chép | Vẽ đồ thị
+nhan => = 707382126 | 707382126 | MC | MR | M+ | M- | ANS | Sao chép | Vẽ đồ thị
+chia => = 2.5 | 2.5 | MC | MR | M+ | M- | ANS | Sao chép | Vẽ đồ thị
+00 => = 500 | 500 | MC | MR | M+ | M- | ANS | Sao chép | Vẽ đồ thị
