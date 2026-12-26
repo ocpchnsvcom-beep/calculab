@@ -429,6 +429,59 @@ function CalcuLabWorkspace() {
 
   const languages: LanguageCode[] = ['vi', 'en', 'ja', 'fr', 'es'];
 
+  // Thanh công cụ: ngôn ngữ, sáng/tối, tùy chỉnh (nằm dưới máy tính)
+  const toolbar = (
+    <div>
+          {/* Utility Controls */}
+          <div className="flex flex-wrap items-center justify-center gap-2 px-4 py-2.5">
+            {/* Language Switcher */}
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs">
+              <Globe className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <select
+                aria-label={t.toolbar.language}
+                value={preferences.language}
+                onChange={(e) =>
+                  handleUpdatePreferences({ language: e.target.value as LanguageCode })
+                }
+                className="bg-transparent text-slate-700 dark:text-slate-200 font-medium focus:outline-none cursor-pointer"
+              >
+                {languages.map((code) => (
+                  <option key={code} value={code} className="bg-white dark:bg-slate-900">
+                    {LANGUAGE_LABELS[code]}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Light / Dark Quick Toggle */}
+            <button
+              type="button"
+              onClick={() =>
+                handleUpdatePreferences({ theme: isDark ? 'light' : 'dark' })
+              }
+              title={isDark ? t.toolbar.lightMode : t.toolbar.darkMode}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+            >
+              {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              <span className="whitespace-nowrap hidden sm:inline">
+                {isDark ? t.toolbar.lightMode : t.toolbar.darkMode}
+              </span>
+            </button>
+
+            {/* Customize UI */}
+            <button
+              type="button"
+              onClick={() => setCustomizeOpen(true)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              {t.toolbar.customize}
+            </button>
+
+          </div>
+    </div>
+  );
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-[#090D16] text-slate-900 dark:text-slate-100">
       {/* Top Bar Contract: Exactly 3 zones separated by gap-8 */}
@@ -603,6 +656,7 @@ function CalcuLabWorkspace() {
                 onSendToGraph={handleSendToGraph}
                 t={t}
               />
+              {toolbar}
             </div>
 
             {preferences.layoutMode === 'studio' && (
@@ -673,6 +727,8 @@ function CalcuLabWorkspace() {
             />
           </div>
         )}
+
+        {activeTab !== 'calculator' && toolbar}
       </main>
 
       {/* Quiet Footer */}
@@ -685,57 +741,6 @@ function CalcuLabWorkspace() {
           </>
         )}
       </footer>
-
-      {/* Bottom Bar: language, theme, customize */}
-      <div className="sticky bottom-0 z-30 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0E1422]/95">
-          {/* Utility Controls */}
-          <div className="flex flex-wrap items-center justify-center gap-2 px-4 py-2.5">
-            {/* Language Switcher */}
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs">
-              <Globe className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              <select
-                aria-label={t.toolbar.language}
-                value={preferences.language}
-                onChange={(e) =>
-                  handleUpdatePreferences({ language: e.target.value as LanguageCode })
-                }
-                className="bg-transparent text-slate-700 dark:text-slate-200 font-medium focus:outline-none cursor-pointer"
-              >
-                {languages.map((code) => (
-                  <option key={code} value={code} className="bg-white dark:bg-slate-900">
-                    {LANGUAGE_LABELS[code]}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Light / Dark Quick Toggle */}
-            <button
-              type="button"
-              onClick={() =>
-                handleUpdatePreferences({ theme: isDark ? 'light' : 'dark' })
-              }
-              title={isDark ? t.toolbar.lightMode : t.toolbar.darkMode}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
-            >
-              {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-              <span className="whitespace-nowrap hidden sm:inline">
-                {isDark ? t.toolbar.lightMode : t.toolbar.darkMode}
-              </span>
-            </button>
-
-            {/* Customize UI */}
-            <button
-              type="button"
-              onClick={() => setCustomizeOpen(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              {t.toolbar.customize}
-            </button>
-
-          </div>
-      </div>
 
       {/* Customization Slide-over */}
       <CustomizeDrawer
