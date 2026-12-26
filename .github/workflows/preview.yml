@@ -25,6 +25,7 @@ jobs:
           (async () => {
             const b = await chromium.launch();
             const p = await b.newPage({ viewport: { width: 360, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'vi-VN', colorScheme: 'light' });
+            await p.addInitScript(() => localStorage.setItem('calculab_prefs_v1', JSON.stringify({ theme: 'light' })));
             await p.goto('http://localhost:8000/app.html');
             await p.waitForSelector('header');
             await p.waitForTimeout(3000);
