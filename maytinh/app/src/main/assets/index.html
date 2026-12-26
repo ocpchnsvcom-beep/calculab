@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Máy tính cơ bản</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Máy tính cơ bản bằng tiếng Việt, chỉ cộng trừ nhân chia. Phép tính dài tự thu nhỏ chữ và xuống dòng. Bản xem trước của một app điện thoại.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+/* Bố cục: màn hình chiếm phần trên, bàn phím 4 cột ở đáy */
+:root{--bg:#eef1f4;--screen:#ffffff;--ink:#111827;--muted:#64748b;--key:#ffffff;--fn:#dbe2ea;--op:#1d5fd1;--opink:#fff;--eq:#e8710a;--danger:#c4163c;
+--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f17;--screen:#141a26;--ink:#f8fafc;--muted:#94a3b8;--key:#1e2635;--fn:#313c50;--op:#3b7cf0;--danger:#ff7a93;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0f17;--screen:#141a26;--ink:#f8fafc;--muted:#94a3b8;--key:#1e2635;--fn:#313c50;--op:#3b7cf0;--danger:#ff7a93;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);display:flex;justify-content:center}
+main{width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;gap:12px;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#screen{flex:1;min-height:130px;overflow-y:auto;background:var(--screen);border-radius:20px;padding:16px;display:flex;flex-direction:column;text-align:right;font-variant-numeric:tabular-nums}
+#inner{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+#expr,#res{overflow-wrap:anywhere;line-height:1.25}
+#expr{font-size:32px;font-weight:300}
+#res{font-size:30px;font-weight:600;color:var(--muted);min-height:1.25em}
+.done #expr{color:var(--muted)}
+.done #res{color:var(--ink);font-weight:800}
+#res.err{color:var(--danger);font-size:22px}
+.n{display:inline-block;max-width:100%}
+#pad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+button{height:clamp(52px,10.5vh,78px);border:0;border-radius:18px;background:var(--key);color:var(--ink);font:700 32px var(--font);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+button:active{filter:brightness(.88);transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--eq);outline-offset:2px}
+.fn{background:var(--fn)} .ac{color:var(--danger)}
+.op{background:var(--op);color:var(--opink);font-size:38px}
+.eq{background:var(--eq);color:#fff;font-size:40px}
+.wide{grid-column:span 2}
+</style>
+<main>
+  <div id="screen" aria-live="polite"><div id="inner"><div id="expr"></div><div id="res"></div></div></div>
+  <div id="pad">
+    <button class="fn ac" data-k="AC">AC</button><button class="fn" data-k="del" aria-label="Xóa">⌫</button><button class="fn" data-k="00">00</button><button class="op" data-k="÷">÷</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="×">×</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="−">−</button>
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="+">+</button>
+    <button data-k="0">0</button><button data-k=",">,</button><button class="eq wide" data-k="=">=</button>
+  </div>
+</main>
+<script>
+const OPS='+−×÷';
+let s='', done=false, result='', error='';
+// Tính chính xác bằng phân số BigInt (không sai số kiểu 0,1+0,2)
+const gcd=(a,b)=>{a=a<0n?-a:a;while(b){[a,b]=[b,a%b]}return a||1n};
+const frac=(n,d)=>{if(d<0n){n=-n;d=-d}const g=gcd(n,d);return[n/g,d/g]};
+function calc(src){
+  const t=src.replace(new RegExp('['+OPS+',]+$'),'').match(/^−?[\d,]+|[+−×÷]|[\d,]+/g);
+  if(!t)return null;
+  const num=x=>{const neg=x[0]==='−';if(neg)x=x.slice(1);const[i,f='']=x.split(',');const n=BigInt((i||'0')+f);return frac(neg?-n:n,10n**BigInt(f.length))};
+  let terms=[num(t[0])], signs=[];
+  for(let i=1;i<t.length;i+=2){
+    const o=t[i], b=num(t[i+1]), a=terms[terms.length-1];
+    if(o==='×')terms[terms.length-1]=frac(a[0]*b[0],a[1]*b[1]);
+    else if(o==='÷'){if(b[0]===0n)throw new Error('Không thể chia cho 0');terms[terms.length-1]=frac(a[0]*b[1],a[1]*b[0])}
+    else{signs.push(o);terms.push(b)}
+  }
+  return terms.reduce((a,b,i)=>frac(a[0]*b[1]+(signs[i-1]==='+'?1n:-1n)*b[0]*a[1],a[1]*b[1]));
+}
+// Kết quả dạng thô: "-1234,5" (tối đa 10 chữ số thập phân, làm tròn)
+function text([n,d]){
+  const neg=n<0n;if(neg)n=-n;
+  const P=10n**10n, q=(n*P*2n+d)/(2n*d);
+  const f=(q%P).toString().padStart(10,'0').replace(/0+$/,'');
+  return (neg&&q?'−':'')+(q/P)+(f?','+f:'');
+}
+const group=x=>{const[i,f]=x.split(',');return i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(f!==undefined?','+f:'')};
+function html(x){ // mỗi số đi kèm dấu phía trước, xuống dòng ở chỗ có dấu
+  return (x.match(/[+−×÷]?[\d,]*/g)||[]).filter(Boolean).map(p=>{
+    const o=OPS.includes(p[0])?p[0]:'';return '<span class="n">'+o+group(p.slice(o.length))+'</span>'}).join('<wbr>');
+}
+const $=id=>document.getElementById(id);
+// Chữ tự nhỏ dần khi phép tính dài, sau đó xuống dòng
+function fit(el,max,min){
+  let size=max;el.style.fontSize=size+'px';
+  while(size>min&&el.offsetHeight>size*1.9)el.style.fontSize=(--size)+'px';
+}
+function render(){
+  $('screen').classList.toggle('done',done);
+  $('expr').innerHTML=s?html(s):'0';
+  let r=result;
+  if(!done&&!error){r='';if(/[+−×÷]/.test(s.slice(1))){try{const v=calc(s);if(v)r=text(v)}catch(e){}}}
+  const res=$('res');res.classList.toggle('err',!!error);
+  res.innerHTML=error?error:r?'= '+group(r):'';
+  fit($('expr'),done?24:32,22);
+  if(!error)fit(res,done?52:30,done?32:22);
+  $('screen').scrollTop=$('screen').scrollHeight;
+}
+function press(k){
+  error='';
+  const last=s.slice(-1), num=s.split(/[+−×÷]/).pop();
+  if(k==='AC'){s='';done=false;result=''}
+  else if(k==='del'){if(done){done=false}else s=s.slice(0,-1)}
+  else if(k==='='){
+    if(done||!s)return render();
+    try{const v=calc(s);if(v){result=text(v);s=s.replace(/[+−×÷,]+$/,'');done=true}}catch(e){error=e.message}
+  }else if(OPS.includes(k)){
+    if(done){s=result;done=false}
+    if(!s){if(k==='−')s=k}
+    else if(OPS.includes(last)){if(s.length>1)s=s.slice(0,-1)+k}
+    else s=s.replace(/,$/,'')+k;
+  }else{
+    if(done){s='';done=false;result=''}
+    const n=s.split(/[+−×÷]/).pop();
+    if(k===','){if(!n.includes(','))s+=n?',':'0,'}
+    else if(n==='0')s=k==='0'||k==='00'?s:s.slice(0,-1)+k;
+    else s+=(n===''&&k==='00')?'0':k;
+  }
+  render();
+}
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)});
+addEventListener('keydown',e=>{const m={'*':'×','/':'÷','-':'−','+':'+','.':',',',':',',Enter:'=','=':'=',Backspace:'del',Escape:'AC'};const k=/^\d$/.test(e.key)?e.key:m[e.key];if(k){e.preventDefault();press(k)}});
+addEventListener('resize',render);
+render();
+</script>
