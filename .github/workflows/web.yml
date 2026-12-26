@@ -1,0 +1,22 @@
+name: Publish web
+on:
+  push:
+    branches: [ web-run ]
+permissions:
+  contents: write
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+      - run: bash build-web.sh
+      - name: Push site
+        run: |
+          W=app/src/main/assets/www
+          mkdir /tmp/site && cp -R $W/assets /tmp/site/assets && cp $W/app.html /tmp/site/index.html && touch /tmp/site/.nojekyll
+          cd /tmp/site && git init -q -b gh-pages && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm site
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gh-pages
