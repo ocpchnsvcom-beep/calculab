@@ -38,7 +38,7 @@ jobs:
             const tap = async (keys) => { for (const k of keys) await p.locator('.keypad button').filter({ hasText: new RegExp('^' + k.replace(/[.+*?^$()]/g, '\\$&') + '$') }).first().click(); };
             const eq = () => p.locator('.keypad button').filter({ hasText: '=' }).click();
             const results = [];
-            for (const [name, keys] of [['cong', [...'12573','+',...'56262']], ['tru', [...'900','-','1']], ['nhan', [...'12573','×',...'56262']], ['chia', [...'10','÷','4']], ['00', ['5','00']]]) {
+            for (const [name, keys] of [['cong', [...'12573','+',...'56262']], ['tru', [...'900','−','1']], ['nhan', [...'12573','×',...'56262']], ['chia', [...'10','÷','4']], ['00', ['5','00']]]) {
               await tap(['AC']); await tap(keys); await eq(); await p.waitForTimeout(400);
               results.push(name + ' => ' + (await p.locator('.calc-display').innerText()).replace(/\n/g, ' | '));
             }
