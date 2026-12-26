@@ -74,6 +74,10 @@ export function formatMathResult(
     if (notation === 'fixed') {
       return cleaned.toFixed(Math.min(precision, 10));
     }
+    // Số nguyên hiện đầy đủ, không làm tròn
+    if (Number.isSafeInteger(cleaned) && Math.abs(cleaned) < 1e15) {
+      return cleaned.toString();
+    }
     if (cleaned !== 0 && (Math.abs(cleaned) >= 1e11 || Math.abs(cleaned) < 1e-7)) {
       return cleaned.toExponential(Math.min(precision, 8));
     }
