@@ -149,7 +149,7 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       history: 'Lịch sử',
     },
     auth: {
-      signIn: 'Đăng nhập đám mây',
+      signIn: 'Đăng nhập tài khoản Google',
       signOut: 'Đăng xuất',
       cloudSynced: 'Đã đồng bộ đám mây',
       localOnly: 'Lưu cục bộ',
@@ -280,7 +280,7 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       history: 'History',
     },
     auth: {
-      signIn: 'Cloud Sign In',
+      signIn: 'Sign in with Google',
       signOut: 'Sign Out',
       cloudSynced: 'Cloud Synced',
       localOnly: 'Local Storage',
@@ -411,7 +411,7 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       history: '履歴',
     },
     auth: {
-      signIn: 'クラウド連携',
+      signIn: 'Googleでログイン',
       signOut: 'ログアウト',
       cloudSynced: 'クラウド同期済',
       localOnly: 'ローカル保存',
@@ -542,7 +542,7 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       history: 'Historique',
     },
     auth: {
-      signIn: 'Sync Cloud',
+      signIn: 'Connexion Google',
       signOut: 'Déconnexion',
       cloudSynced: 'Synchronisé',
       localOnly: 'Stockage local',
@@ -673,7 +673,7 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       history: 'Historial',
     },
     auth: {
-      signIn: 'Sync Nube',
+      signIn: 'Acceder con Google',
       signOut: 'Cerrar sesión',
       cloudSynced: 'Sincronizado',
       localOnly: 'Almacenamiento local',

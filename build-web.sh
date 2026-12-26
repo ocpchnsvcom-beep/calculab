@@ -11,6 +11,7 @@ cp -R "$WWW/." "$TMP/"
 rm -rf "$TMP/app.html" "$TMP/assets"
 cd "$TMP"
 bun install --frozen-lockfile
+bun run lint || echo "CẢNH BÁO: kiểm tra kiểu có lỗi"
 bun run build -- --base=./
 
 rm -rf "$WWW/assets" "$WWW/app.html"

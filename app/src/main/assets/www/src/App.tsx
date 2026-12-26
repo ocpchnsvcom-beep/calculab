@@ -1,12 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
-  Archive,
   Cloud,
   CloudOff,
-  FileDown,
   Globe,
-  Loader2,
   LogOut,
   Moon,
   SlidersHorizontal,
@@ -46,7 +43,6 @@ import { ScientificCalculator } from './components/ScientificCalculator';
 import { GraphStudio } from './components/GraphStudio';
 import { HistoryPanel } from './components/HistoryPanel';
 import { CustomizeDrawer } from './components/CustomizeDrawer';
-import { PdfExportModal } from './components/PdfExportModal';
 
 const STORAGE_KEYS = {
   prefs: 'calculab_prefs_v1',
@@ -87,12 +83,6 @@ function readLocal<T>(key: string, fallback: T): T {
   }
 }
 
-function isRunningInNativeApk(): boolean {
-  if (typeof window === 'undefined') return false;
-  const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
-  return Boolean(cap?.isNativePlatform?.() || window.location.protocol === 'capacitor:');
-}
-
 function CalcuLabWorkspace() {
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('calculator');
   const [preferences, setPreferences] = useState<UserPreferences>(() => ({
@@ -121,11 +111,7 @@ function CalcuLabWorkspace() {
 
   // Overlays
   const [customizeOpen, setCustomizeOpen] = useState(false);
-  const [pdfModalOpen, setPdfModalOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
-  const [downloadingZip, setDownloadingZip] = useState(false);
-
-  const isNativeApk = useMemo(() => isRunningInNativeApk(), []);
 
   const prefSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const prefsRef = useRef(preferences);
@@ -432,28 +418,6 @@ function CalcuLabWorkspace() {
     }
   };
 
-  const handleDownloadZip = async () => {
-    if (downloadingZip) return;
-    setDownloadingZip(true);
-    try {
-      const resp = await fetch('/api/export-zip');
-      if (!resp.ok) throw new Error('ZIP export failed');
-      const blob = await resp.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'calculab-apk-source.zip';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    } catch (err) {
-      console.error('Download ZIP error:', err);
-    } finally {
-      setDownloadingZip(false);
-    }
-  };
-
   const navItems: Array<{ id: WorkspaceTab; label: string }> = [
     { id: 'calculator', label: t.nav.calculator },
     { id: 'graph', label: t.nav.graph },
@@ -466,7 +430,7 @@ function CalcuLabWorkspace() {
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-[#090D16] text-slate-900 dark:text-slate-100">
       {/* Top Bar Contract: Exactly 3 zones separated by gap-8 */}
       <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#0E1422]/95 backdrop-blur-xs border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
@@ -497,65 +461,6 @@ function CalcuLabWorkspace() {
             ))}
           </nav>
 
-          {/* Zone 3: 1 Primary Action (Cloud Auth) */}
-          <div className="relative shrink-0">
-            {user ? (
-              <div>
-                <button
-                  type="button"
-                  onClick={() => setAccountMenuOpen((o) => !o)}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
-                >
-                  {user.photoURL ? (
-                    <img
-                      src={user.photoURL}
-                      alt={user.displayName || 'User'}
-                      referrerPolicy="no-referrer"
-                      className="w-5 h-5 rounded-full object-cover"
-                    />
-                  ) : (
-                    <Cloud className="w-3.5 h-3.5 accent-text" />
-                  )}
-                  <span className="hidden sm:inline max-w-[120px] truncate">
-                    {user.displayName || user.email}
-                  </span>
-                </button>
-
-                {accountMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-60 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-lg p-3 space-y-2.5 z-40">
-                    <div className="space-y-0.5 pb-2 border-b border-slate-200 dark:border-slate-800">
-                      <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
-                        {user.displayName}
-                      </div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                        {user.email}
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setAccountMenuOpen(false);
-                        signOutUser();
-                      }}
-                      className="w-full inline-flex items-center gap-2 px-2.5 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      {t.auth.signOut}
-                    </button>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={handleGoogleAuth}
-                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg accent-bg transition-colors whitespace-nowrap shrink-0"
-              >
-                <Cloud className="w-3.5 h-3.5" />
-                {t.auth.signIn}
-              </button>
-            )}
-          </div>
         </div>
       </header>
 
@@ -601,76 +506,62 @@ function CalcuLabWorkspace() {
             )}
           </div>
 
-          {/* Utility Controls */}
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Language Switcher */}
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs">
-              <Globe className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              <select
-                aria-label={t.toolbar.language}
-                value={preferences.language}
-                onChange={(e) =>
-                  handleUpdatePreferences({ language: e.target.value as LanguageCode })
-                }
-                className="bg-transparent text-slate-700 dark:text-slate-200 font-medium focus:outline-none cursor-pointer"
-              >
-                {languages.map((code) => (
-                  <option key={code} value={code} className="bg-white dark:bg-slate-900">
-                    {LANGUAGE_LABELS[code]}
-                  </option>
-                ))}
-              </select>
-            </div>
+          {/* Google account */}
+          <div className="relative shrink-0">
+            {user ? (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setAccountMenuOpen((o) => !o)}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                >
+                  {user.photoURL ? (
+                    <img
+                      src={user.photoURL}
+                      alt={user.displayName || 'User'}
+                      referrerPolicy="no-referrer"
+                      className="w-5 h-5 rounded-full object-cover"
+                    />
+                  ) : (
+                    <Cloud className="w-3.5 h-3.5 accent-text" />
+                  )}
+                  <span className="max-w-[140px] truncate">
+                    {user.displayName || user.email}
+                  </span>
+                </button>
 
-            {/* Light / Dark Quick Toggle */}
-            <button
-              type="button"
-              onClick={() =>
-                handleUpdatePreferences({ theme: isDark ? 'light' : 'dark' })
-              }
-              title={isDark ? t.toolbar.lightMode : t.toolbar.darkMode}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
-            >
-              {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-              <span className="hidden sm:inline">
-                {isDark ? t.toolbar.lightMode : t.toolbar.darkMode}
-              </span>
-            </button>
-
-            {/* Customize UI */}
-            <button
-              type="button"
-              onClick={() => setCustomizeOpen(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              {t.toolbar.customize}
-            </button>
-
-            {/* Export PDF */}
-            <button
-              type="button"
-              onClick={() => setPdfModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
-            >
-              <FileDown className="w-3.5 h-3.5 accent-text" />
-              {t.toolbar.exportPdf}
-            </button>
-
-            {/* Download Full Source ZIP for APK (auto-hidden inside native Android APK) */}
-            {!isNativeApk && (
+                {accountMenuOpen && (
+                  <div className="absolute right-0 mt-2 w-60 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-lg p-3 space-y-2.5 z-40">
+                    <div className="space-y-0.5 pb-2 border-b border-slate-200 dark:border-slate-800">
+                      <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
+                        {user.displayName}
+                      </div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                        {user.email}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        signOutUser();
+                      }}
+                      className="w-full inline-flex items-center gap-2 px-2.5 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      {t.auth.signOut}
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
               <button
                 type="button"
-                disabled={downloadingZip}
-                onClick={handleDownloadZip}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+                onClick={handleGoogleAuth}
+                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg accent-bg transition-colors whitespace-nowrap shrink-0"
               >
-                {downloadingZip ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin accent-text" />
-                ) : (
-                  <Archive className="w-3.5 h-3.5 accent-text" />
-                )}
-                {t.toolbar.downloadZip}
+                <Cloud className="w-3.5 h-3.5" />
+                {t.auth.signIn}
               </button>
             )}
           </div>
@@ -786,6 +677,57 @@ function CalcuLabWorkspace() {
         {!user ? t.auth.signInPrompt : t.auth.cloudSynced}
       </footer>
 
+      {/* Bottom Bar: language, theme, customize */}
+      <div className="sticky bottom-0 z-30 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0E1422]/95">
+          {/* Utility Controls */}
+          <div className="flex flex-wrap items-center justify-center gap-2 px-4 py-2.5">
+            {/* Language Switcher */}
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs">
+              <Globe className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <select
+                aria-label={t.toolbar.language}
+                value={preferences.language}
+                onChange={(e) =>
+                  handleUpdatePreferences({ language: e.target.value as LanguageCode })
+                }
+                className="bg-transparent text-slate-700 dark:text-slate-200 font-medium focus:outline-none cursor-pointer"
+              >
+                {languages.map((code) => (
+                  <option key={code} value={code} className="bg-white dark:bg-slate-900">
+                    {LANGUAGE_LABELS[code]}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Light / Dark Quick Toggle */}
+            <button
+              type="button"
+              onClick={() =>
+                handleUpdatePreferences({ theme: isDark ? 'light' : 'dark' })
+              }
+              title={isDark ? t.toolbar.lightMode : t.toolbar.darkMode}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+            >
+              {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              <span className="whitespace-nowrap hidden sm:inline">
+                {isDark ? t.toolbar.lightMode : t.toolbar.darkMode}
+              </span>
+            </button>
+
+            {/* Customize UI */}
+            <button
+              type="button"
+              onClick={() => setCustomizeOpen(true)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              {t.toolbar.customize}
+            </button>
+
+          </div>
+      </div>
+
       {/* Customization Slide-over */}
       <CustomizeDrawer
         open={customizeOpen}
@@ -795,15 +737,6 @@ function CalcuLabWorkspace() {
         t={t}
       />
 
-      {/* PDF Report Export Modal */}
-      <PdfExportModal
-        open={pdfModalOpen}
-        onClose={() => setPdfModalOpen(false)}
-        calculations={calculations}
-        graphs={graphs}
-        angleUnit={preferences.angleUnit}
-        t={t}
-      />
     </div>
   );
 }

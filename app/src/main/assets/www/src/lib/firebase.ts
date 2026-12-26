@@ -3,6 +3,7 @@ import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithCredential,
   signOut as firebaseSignOut,
 } from 'firebase/auth';
 import {
@@ -70,8 +71,20 @@ export function handleFirestoreError(
   throw new Error(JSON.stringify(errInfo));
 }
 
+type AndroidWindow = Window & {
+  AndroidAuth?: { signIn: (webClientId: string) => void };
+  __onGoogleToken?: (idToken: string, error: string) => void;
+};
+
 export async function signInWithGoogle() {
-  return signInWithPopup(auth, googleProvider);
+  const w = window as AndroidWindow;
+  // Trong APK: Google chặn đăng nhập popup trong WebView nên dùng đăng nhập của Android
+  if (!w.AndroidAuth) return signInWithPopup(auth, googleProvider);
+  const idToken = await new Promise<string>((resolve, reject) => {
+    w.__onGoogleToken = (token, error) => (token ? resolve(token) : reject(new Error(error)));
+    w.AndroidAuth!.signIn(firebaseConfig.oAuthClientId);
+  });
+  return signInWithCredential(auth, GoogleAuthProvider.credential(idToken));
 }
 
 export async function signOutUser() {

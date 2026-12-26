@@ -26,6 +26,17 @@ import android.webkit.WebViewClient
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.credentials.CredentialManager
+import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.lifecycle.lifecycleScope
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import kotlinx.coroutines.launch
+import org.json.JSONObject
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import androidx.webkit.WebViewAssetLoader
@@ -106,6 +117,35 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    inner class GoogleAuthBridge {
+        @JavascriptInterface
+        fun signIn(webClientId: String) {
+            runOnUiThread {
+                lifecycleScope.launch {
+                    try {
+                        val request = GetCredentialRequest.Builder()
+                            .addCredentialOption(GetSignInWithGoogleOption.Builder(webClientId).build())
+                            .build()
+                        val credential = CredentialManager.create(this@MainActivity)
+                            .getCredential(this@MainActivity, request).credential
+                        sendGoogleToken(GoogleIdTokenCredential.createFrom(credential.data).idToken, "")
+                    } catch (_: GetCredentialCancellationException) {
+                        sendGoogleToken("", "Đăng nhập bị hủy, hoặc ứng dụng chưa được đăng ký với Google.")
+                    } catch (e: Exception) {
+                        sendGoogleToken("", "Không đăng nhập được: ${e.message}")
+                    }
+                }
+            }
+        }
+    }
+
+    private fun sendGoogleToken(token: String, error: String) {
+        webView.evaluateJavascript(
+            "window.__onGoogleToken && window.__onGoogleToken(${JSONObject.quote(token)}, ${JSONObject.quote(error)})",
+            null
+        )
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -139,6 +179,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView.addJavascriptInterface(FileSaver(), "AndroidSaver")
+        webView.addJavascriptInterface(GoogleAuthBridge(), "AndroidAuth")
 
         val assetLoader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
@@ -228,6 +269,22 @@ class MainActivity : AppCompatActivity() {
         }
         swipeRefresh.addView(webView)
         setContentView(swipeRefresh)
+
+        // Android 15 vẽ tràn viền: chừa chỗ cho thanh trạng thái và thanh điều hướng
+        ViewCompat.setOnApplyWindowInsetsListener(swipeRefresh) { view, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or
+                    WindowInsetsCompat.Type.displayCutout() or
+                    WindowInsetsCompat.Type.ime()
+            )
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
+        swipeRefresh.setBackgroundColor(Color.parseColor("#0F172A"))
+        WindowCompat.getInsetsController(window, swipeRefresh).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
