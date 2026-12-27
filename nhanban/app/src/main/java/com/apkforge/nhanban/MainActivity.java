@@ -124,7 +124,12 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void toast(String s) { runOnUiThread(() -> Toast.makeText(this, s, Toast.LENGTH_LONG).show()); }
+    private void toast(String s) {
+        runOnUiThread(() -> {
+            Toast.makeText(this, s, Toast.LENGTH_LONG).show();
+            web.evaluateJavascript("window.notify && notify(" + JSONObject.quote(s) + ")", null);
+        });
+    }
 
     private String label(String pkg) {
         try {
@@ -177,7 +182,7 @@ public class MainActivity extends Activity {
                             DevicePolicyManager.EXTRA_PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME,
                             AdminReceiver.admin(MainActivity.this)), 1);
                 } catch (Exception e) {
-                    toast("Máy này không cho tạo hồ sơ công việc.");
+                    toast("Máy này không cho tạo hồ sơ công việc: " + e.getClass().getSimpleName());
                 }
             });
         }
