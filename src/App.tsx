@@ -25,6 +25,8 @@ import {
   normalizeVietnameseSearch,
 } from './utils/ledgerHelpers';
 import { FloatingBubble } from './components/FloatingBubble';
+import { SystemBubbleCard } from './components/SystemBubbleCard';
+import { parseVietnameseVoiceNote } from './utils/voiceParser';
 import { OrderListItem } from './components/OrderListItem';
 import { BankReconcileView } from './components/BankReconcileView';
 import { CashoutSummaryPanel } from './components/CashoutSummaryPanel';
@@ -191,6 +193,41 @@ export function App() {
       paidAt: isPaid ? now : undefined,
     };
     setOrders((prev) => [newOrder, ...prev]);
+  };
+
+  // Câu nói ghi từ bong bóng hệ thống: giữ đúng giờ nói, không bỏ sót dù thiếu số tiền
+  const handleBubbleVoiceNote = (text: string, at: number) => {
+    const parsed = parseVietnameseVoiceNote(text);
+    const when = new Date(at);
+    const time = when.toISOString();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const id = `ord-bubble-${at}`;
+    const isPaid = parsed.status !== 'unpaid';
+    setOrders((prev) =>
+      prev.some((o) => o.id === id)
+        ? prev
+        : [
+            {
+              id,
+              dateKey: `${when.getFullYear()}-${pad(when.getMonth() + 1)}-${pad(when.getDate())}`,
+              customerName: parsed.customerName || 'Khách chưa rõ tên',
+              location: parsed.location,
+              phone: '',
+              orderCode: '',
+              orderCount: parsed.orderCount,
+              amount: parsed.amount,
+              paidAmount: isPaid ? parsed.amount : 0,
+              status: parsed.status,
+              note: parsed.amount > 0 ? parsed.note : 'Cần bổ sung số tiền',
+              voiceTranscript: text,
+              source: 'voice',
+              createdAt: time,
+              updatedAt: time,
+              paidAt: isPaid ? time : undefined,
+            },
+            ...prev,
+          ]
+    );
   };
 
   const handleSaveModalOrder = (data: {
@@ -418,6 +455,10 @@ export function App() {
           </div>
         </div>
       </header>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
+        <SystemBubbleCard onVoiceNote={handleBubbleVoiceNote} />
+      </div>
 
       {/* Main Content or Minimized Floating-Bubble Background Mode */}
       {bubbleOnlyMode ? (
