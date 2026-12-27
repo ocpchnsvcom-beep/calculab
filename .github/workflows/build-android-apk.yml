@@ -1,0 +1,84 @@
+name: Build VoiceStudio Android APK
+
+on:
+  push:
+    branches: [voicestudio]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mobile/android
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Configure Android SDK, NDK 27.1.12297006 & CMake 3.22.1
+        run: |
+          printf 'sdk.dir=%s
+' "$ANDROID_HOME" > local.properties
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "ndk;27.1.12297006" "cmake;3.22.1" > /dev/null
+
+      - name: Cache native runtimes
+        uses: actions/cache@v4
+        with:
+          path: mobile/native/android/build
+          key: android-native-arm64-v8a-x86_64-${{ hashFiles('mobile/native/pins.json', 'mobile/native/android/**', '!mobile/native/android/build/**') }}
+
+      - name: Build Android APK (assembleRelease)
+        env:
+          VOICESTUDIO_ANDROID_KEYSTORE: ${{ secrets.VOICESTUDIO_ANDROID_KEYSTORE }}
+          VOICESTUDIO_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.VOICESTUDIO_ANDROID_KEYSTORE_PASSWORD }}
+          VOICESTUDIO_ANDROID_KEY_ALIAS: ${{ secrets.VOICESTUDIO_ANDROID_KEY_ALIAS }}
+          VOICESTUDIO_ANDROID_KEY_PASSWORD: ${{ secrets.VOICESTUDIO_ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x ./gradlew
+          set -o pipefail
+          ./gradlew --no-daemon assembleRelease 2>&1 | tee build.log || {
+            grep -E "error:|^e:|What went wrong|FAILED|Could not" -A3 build.log | head -20 | while read -r line; do echo "::error::$line"; done
+            exit 1
+          }
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: voicestudio-0.6.4-beta.2-android-apk
+          path: mobile/android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    needs: build-apk
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: voicestudio-0.6.4-beta.2-android-apk
+      - name: Publish APK to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cp ./*.apk VoiceStudio-0.6.4-beta.2.apk
+          tag=voicestudio-v0.6.4-beta.2
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" VoiceStudio-0.6.4-beta.2.apk --clobber
+          else
+            gh release create "$tag" VoiceStudio-0.6.4-beta.2.apk --target "$GITHUB_SHA" --prerelease --title "VoiceStudio 0.6.4-beta.2" --notes "APK Android 10+ built from the source on the voicestudio branch (AGPL-3.0)."
+          fi
