@@ -68,6 +68,18 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != 1) return;
+        if (result == RESULT_OK) {
+            log("setup", "Hồ sơ bản sao");
+        } else {
+            toast("Chưa tạo được hồ sơ (bị hủy hoặc máy không cho phép).");
+        }
+        web.evaluateJavascript("window.refresh && refresh()", null);
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         web.evaluateJavascript("window.refresh && refresh()", null);
@@ -161,10 +173,9 @@ public class MainActivity extends Activity {
         public void setup() {
             runOnUiThread(() -> {
                 try {
-                    startActivity(new Intent(DevicePolicyManager.ACTION_PROVISION_MANAGED_PROFILE).putExtra(
+                    startActivityForResult(new Intent(DevicePolicyManager.ACTION_PROVISION_MANAGED_PROFILE).putExtra(
                             DevicePolicyManager.EXTRA_PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME,
-                            AdminReceiver.admin(MainActivity.this)));
-                    log("setup", "Hồ sơ bản sao");
+                            AdminReceiver.admin(MainActivity.this)), 1);
                 } catch (Exception e) {
                     toast("Máy này không cho tạo hồ sơ công việc.");
                 }
