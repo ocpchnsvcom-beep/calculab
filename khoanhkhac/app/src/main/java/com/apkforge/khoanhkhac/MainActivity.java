@@ -3,6 +3,7 @@ package com.apkforge.khoanhkhac;
 import android.Manifest;
 import android.app.Activity;
 import android.app.RecoverableSecurityException;
+import android.content.ClipData;
 import android.content.ContentResolver;
 import android.content.ContentUris;
 import android.content.ContentValues;
@@ -257,8 +258,36 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void share(String id) {
-            open(Long.parseLong(id), true);
+        public void share(String ids) {
+            String[] parts = ids.split(",");
+            if (parts.length == 1) {
+                open(Long.parseLong(parts[0]), true);
+                return;
+            }
+            ArrayList<Uri> uris = new ArrayList<>();
+            boolean images = false;
+            boolean videos = false;
+            for (String part : parts) {
+                long id = Long.parseLong(part);
+                uris.add(uriOf(id));
+                if (Boolean.TRUE.equals(isVideo.get(id))) videos = true;
+                else images = true;
+            }
+            String type = images && videos ? "*/*" : videos ? "video/*" : "image/*";
+            runOnUiThread(() -> {
+                try {
+                    Intent intent = new Intent(Intent.ACTION_SEND_MULTIPLE);
+                    intent.setType(type);
+                    intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
+                    ClipData clip = ClipData.newUri(getContentResolver(), "media", uris.get(0));
+                    for (int i = 1; i < uris.size(); i++) clip.addItem(new ClipData.Item(uris.get(i)));
+                    intent.setClipData(clip);
+                    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    startActivity(Intent.createChooser(intent, "Chia sẻ " + uris.size() + " mục"));
+                } catch (Exception e) {
+                    js("toast('Không chia sẻ được')");
+                }
+            });
         }
 
         @JavascriptInterface
