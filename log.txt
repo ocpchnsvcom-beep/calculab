@@ -1,0 +1,150 @@
+12-27 05:14:56.888   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{eaa9bd4 com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-27 05:14:56.888   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{417217d com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-27 05:14:56.889   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{dbb8872 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-27 05:14:56.889   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{1ffa140 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-27 05:14:56.889   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{4795879 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-27 05:14:56.889   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{735b9be com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-27 05:14:56.889   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{dd916c com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-27 05:14:56.889   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{62e0335 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-27 05:14:56.889   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{c33493b com.android.printspooler/10104} BLOCKED
+12-27 05:14:56.889   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{c85858 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-27 05:14:56.889   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{2dd4296 com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-27 05:14:56.889   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{8833e17 com.android.dreams.basic/10103} BLOCKED
+12-27 05:14:56.889   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{996a204 com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-27 05:14:56.889   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{d9863ed com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-27 05:14:56.889   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{ea2f222 com.google.android.as.oss/10121} BLOCKED
+12-27 05:14:56.889   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{973a4b3 com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-27 05:14:56.889   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{4a24b15 com.google.android.devicelockcontroller/10181} BLOCKED
+12-27 05:14:56.890   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{4a451e9 com.google.android.dialer/10128} BLOCKED
+12-27 05:14:56.890   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{e220e6e com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-27 05:14:56.890   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{bf9d90f com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-27 05:14:56.890   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{a1e2d9c com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-27 05:14:56.890   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{36723a5 com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-27 05:14:56.890   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{664a37a com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-27 05:14:56.890   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{d04f72b com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-27 05:14:56.890   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{4ae8788 com.google.android.captiveportallogin/10113} BLOCKED
+12-27 05:14:56.890   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{6cb5521 com.android.musicfx/10088} BLOCKED
+12-27 05:14:56.890   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{1097d46 com.google.android.apps.docs/10153} BLOCKED
+12-27 05:14:56.894   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{f45383a com.google.android.apps.maps/10155} BLOCKED
+12-27 05:14:56.894   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{f59db07 com.google.android.modulemetadata/10146} BLOCKED
+12-27 05:14:56.894   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{8689434 com.google.android.markup/10135} BLOCKED
+12-27 05:14:56.897   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{5e7225d com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-27 05:14:56.897   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{d027d2 com.google.android.rkpdapp/10189} BLOCKED
+12-27 05:14:56.897   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{32f20a3 com.google.android.contacts/10154} BLOCKED
+12-27 05:14:56.897   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{814bfa0 com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+12-27 05:14:56.897   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{8f88759 com.google.android.overlay.googleconfig/10055} BLOCKED
+12-27 05:14:56.897   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{2e4ef1e com.android.chrome/10150} BLOCKED
+12-27 05:14:56.897   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{b8923ff com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-27 05:14:56.897   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{89635cc com.google.android.apps.customization.pixel/10144} BLOCKED
+12-27 05:14:56.897   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{4214015 com.google.android.tag/10082} BLOCKED
+12-27 05:14:56.897   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{8ecdf2a com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-27 05:14:56.898   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{8e1841b com.google.android.partnersetup/10124} BLOCKED
+12-27 05:14:56.898   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{d56011b com.google.android.apps.wallpaper.nexus/10143} BLOCKED
+12-27 05:14:56.898   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{7d6e2b8 com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-27 05:14:56.898   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{1e2c891 com.google.android.nearby.halfsheet/10177} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{7d1c3f6 com.android.theme.font.notoserifsource/10066} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{44993f7 com.google.android.safetycenter.resources/10172} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{6737264 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{95a5ccd com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{74e2982 com.google.android.connectivity.resources/10176} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{9797893 com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{2750d0 com.google.android.feedback/10162} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{c3cf8c9 com.google.android.printservice.recommendation/10110} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{e395bce com.google.android.apps.photos/10140} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{b1ed72e com.google.android.calendar/10145} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{7b90aef com.google.android.documentsui/10098} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{ef8a9fc com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{8935885 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{79366da com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{9b5670b com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-27 05:14:56.899   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{52469e8 com.google.mainline.telemetry/10151} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{a35f801 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{c5116a6 com.android.providers.partnerbookmarks/10101} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{dd168e7 com.android.wallpaper.livepicker/10090} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{9ca3c94 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{809133d com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{de7f732 com.google.mainline.adservices/10137} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{bc1ac83 com.android.imsserviceentitlement/10117} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{4588e00 com.google.android.healthconnect.controller/10174} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{8f8a639 com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{d9a547e com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{7e88ddf com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{2b88a2c com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{cb46cf5 com.android.bookmarkprovider/10115} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{c833a8a com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{7228fb com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{63a1d18 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{42be371 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{627556 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{3059d7 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{33ff2c4 com.google.android.settings.intelligence/10118} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{e454c89 com.google.android.projection.gearhead/10123} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{5ca45ad com.google.android.uwb.resources/10185} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{bc9848e com.android.cts.ctsshim/10191} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{92890e2 com.google.android.wifi.resources/10178} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{336bc73 com.google.android.wifi.dialog/10179} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{fab7730 com.google.android.apps.wallpaper/10161} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{9728fa9 com.google.android.odad/10122} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{342d92e com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-27 05:14:56.900   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{936accf com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-27 05:14:56.901   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{627a9b8 com.google.android.apps.youtube.music/10156} BLOCKED
+12-27 05:14:56.901   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{c08d65c com.android.bluetoothmidiservice/10107} BLOCKED
+12-27 05:14:56.901   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{83b7d65 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-27 05:14:56.901   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{e98391 com.google.android.cellbroadcastreceiver/10186} BLOCKED
+12-27 05:14:56.901   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{2a75a3a com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-27 05:14:56.901   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{19b46eb android.auto_generated_rro_product__/10069} BLOCKED
+12-27 05:14:56.901   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{37afc48 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-27 05:14:56.902   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{ca962f6 com.google.android.inputmethod.latin/10142} BLOCKED
+12-27 05:14:56.902   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{beb8ae1 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-27 05:14:56.902   516  2577 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{2a0e006 com.google.android.apps.restore/10120} BLOCKED
+12-27 05:14:57.234  3020  3189 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.sonoishipper.app/app_webview/variations_seed_new"
+12-27 05:14:57.234  3020  3189 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.sonoishipper.app/app_webview/variations_seed"
+12-27 05:14:58.252   516   547 I ActivityManager: Start proc 3272:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.sonoishipper.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-27 05:14:59.033   516  1671 I ActivityManager: Background started FGS: Allowed [callingPackage: com.sonoishipper.app; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.sonoishipper.app/.BubbleService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-27 05:14:59.226   516   987 D CoreBackPreview: Window{6507988 u0 com.sonoishipper.app/com.sonoishipper.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@42884c4, mPriority=0, mIsAnimationCallback=false}
+12-27 05:15:00.413   516   536 W ziparchive: Unable to open '/data/app/~~jgNFNXNxD3Wz96X-JtvAzw==/com.sonoishipper.app-sxcsnXj9DPST1OhmhxClmg==/base.dm': No such file or directory
+12-27 05:15:00.525   516  2210 D CoreBackPreview: Window{5bb0b37 u0 Splash Screen com.sonoishipper.app EXITING}: Setting back callback null
+12-27 05:15:00.527   516  1825 W InputManager-JNI: Input channel object '5bb0b37 Splash Screen com.sonoishipper.app (client)' was disposed without first being removed with the input manager!
+12-27 05:15:00.603   516   536 I ActivityTaskManager: Displayed com.sonoishipper.app/.MainActivity for user 0: +5s725ms
+12-27 05:15:00.914   516  2775 D CoreBackPreview: Window{42e42e1 u0 com.sonoishipper.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d339dea, mPriority=0, mIsAnimationCallback=false}
+12-27 05:15:00.966   516   532 I ImeTracker: com.sonoishipper.app:81fffea6: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-27 05:15:00.967   516   532 I ImeTracker: com.sonoishipper.app:81fffea6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 05:15:01.323  1504  1504 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.sonoishipper.app fieldId=0 fieldName=null extras=null}, false)
+12-27 05:15:04.209   516  2130 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{8eedfb1 com.google.android.gm/10141} BLOCKED
+12-27 05:15:04.618  1564  1564 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.sonoishipper.app], userId:[0], reason:[package is added.].
+12-27 05:15:04.622  1564  1564 I AiAiEcho: AppFetcherImpl onPackageChanged com.sonoishipper.app.
+12-27 05:15:04.631  1564  3214 I AiAiEcho: AppIndexer Package:[com.sonoishipper.app] UserProfile:[0] Enabled:[true].
+12-27 05:15:04.631  1564  3214 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.sonoishipper.app], userId:[0], reason:[package is updated.].
+12-27 05:15:04.977  3020  3774 D ProfileInstaller: Installing profile for com.sonoishipper.app
+12-27 05:15:05.671   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{8a93acf com.android.camera2/10147} BLOCKED
+12-27 05:15:05.671   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{4a451e9 com.google.android.dialer/10128} BLOCKED
+12-27 05:15:05.671   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{3a3bb65 com.google.android.contacts/10154} BLOCKED
+12-27 05:15:05.672   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{4edc03a com.google.android.apps.youtube.music/10156} BLOCKED
+12-27 05:15:06.305  1381  3661 I FontLog : Package com.sonoishipper.app has no metadata [CONTEXT service_id=132 ]
+12-27 05:15:06.306  1422  3657 I BlockstoreStorage: Clearing Blockstore Data for package com.sonoishipper.app [CONTEXT service_id=258 ]
+12-27 05:15:07.676   516  2130 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{2395c79 com.google.android.settings.intelligence/10118} BLOCKED
+12-27 05:15:15.671   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{2bf7519 com.google.android.apps.messaging/10130} BLOCKED
+12-27 05:15:15.672   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{b88a9de com.google.android.gm/10141} BLOCKED
+12-27 05:15:15.672   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{ca627bf com.google.android.devicelockcontroller/10181} BLOCKED
+12-27 05:15:15.672   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{f954e8c com.google.android.rkpdapp/10189} BLOCKED
+12-27 05:15:15.672   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{cc949d5 com.google.android.settings.intelligence/10118} BLOCKED
+12-27 05:15:15.672   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{8ba5252 com.google.android.projection.gearhead/10123} BLOCKED
+12-27 05:15:21.416   516   536 V WindowManager:     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{fa8d5da Task{fc2cb6 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xe55a996 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{b80b882 Task{8b7a5b9 #8 type=standard A=10192:com.sonoishipper.app}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x7b0f6d2 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{8fe7cf token=android.os.Binder@5a0202e})/@0x2b340b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-27 05:15:26.525   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{3543c84 com.google.android.youtube/10139} BLOCKED
+12-27 05:15:26.525   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{7662c6d com.google.android.apps.messaging/10130} BLOCKED
+12-27 05:15:26.525   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{3077278 com.google.android.apps.maps/10155} BLOCKED
+12-27 05:15:26.525   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{15850a2 com.google.android.contacts/10154} BLOCKED
+12-27 05:15:34.599   516  2412 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{d52efef com.google.android.settings.intelligence/10118} BLOCKED
+12-27 05:15:38.619   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{a9db826 com.google.android.apps.messaging/10130} BLOCKED
+12-27 05:15:38.619   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{6a72c67 com.google.android.contacts/10154} BLOCKED
+12-27 05:15:41.940   516   595 W AppOps  : Noting op not finished: uid 10192 pkg com.sonoishipper.app code 24 startTime of in progress event=1798348521776
+12-27 05:15:41.942   516   595 W WindowManager: App com.sonoishipper.app has a system alert window (type = 2038) with FLAG_NOT_TOUCHABLE and LayoutParams.alpha = 1.00 > 0.80, setting alpha to 0.80 to let touches pass through (if this is isn't desirable, remove flag FLAG_NOT_TOUCHABLE).
+12-27 05:15:42.010   516  2775 D CoreBackPreview: Window{dd1e18 u0 com.sonoishipper.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f7ef696, mPriority=0, mIsAnimationCallback=false}
+12-27 05:15:42.028   516   595 W WindowManager: App com.sonoishipper.app has a system alert window (type = 2038) with FLAG_NOT_TOUCHABLE and LayoutParams.alpha = 1.00 > 0.80, setting alpha to 0.80 to let touches pass through (if this is isn't desirable, remove flag FLAG_NOT_TOUCHABLE).
+12-27 05:15:42.469  2328  2328 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-27 05:15:42.473  2328  2328 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-27 05:15:42.473  2328  2328 I SodaSpeechRecognizer: Initialize Soda [locale: vi-VN]
+12-27 05:15:42.978  2328  2536 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 12
+12-27 05:15:46.927   516   570 I AppsFilter: interaction: PackageSetting{883ae1e com.sonoishipper.app/10192} -> PackageSetting{afe97cd com.google.android.contacts/10154} BLOCKED
+12-27 05:15:49.149   516   532 D CoreBackPreview: Window{dd1e18 u0 com.sonoishipper.app}: Setting back callback null
+12-27 05:15:49.150   516   532 W InputManager-JNI: Input channel object 'dd1e18 com.sonoishipper.app (client)' was disposed without first being removed with the input manager!

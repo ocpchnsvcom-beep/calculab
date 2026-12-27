@@ -1,0 +1,3 @@
+  * ServiceRecord{8b32206 u0 com.sonoishipper.app/org.chromium.content.app.SandboxedProcessService0:0}
+  * ServiceRecord{4c6c2d u0 com.sonoishipper.app/.BubbleService}
+    isForeground=true foregroundId=1 types=00000080 foregroundNoti=Notification(channel=bubble shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x62 color=0x00000000 actions=1 vis=PRIVATE)
