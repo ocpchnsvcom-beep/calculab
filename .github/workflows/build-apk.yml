@@ -5,6 +5,9 @@ on:
     branches: [ so-noi-shipper ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -47,3 +50,11 @@ jobs:
           name: SoNoiShipper-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+
+      - name: Publish APK to the apk branch
+        run: |
+          mkdir /tmp/apk && cp android/app/build/outputs/apk/debug/app-debug.apk /tmp/apk/SoNoiShipper.apk
+          cd /tmp/apk && git init -q -b so-noi-shipper-apk
+          git add SoNoiShipper.apk
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "APK from ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" so-noi-shipper-apk
