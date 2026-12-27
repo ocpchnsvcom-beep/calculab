@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi">
 <meta charset="utf-8">
-<title>Ứng dụng kép</title>
+<title>Du UDkep</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--bg:#eef1f4;--card:#fff;--ink:#111827;--muted:#5b6678;--blue:#1d5fd1;--orange:#c85f05;--line:#dbe2ea;--red:#c4163c}
@@ -9,7 +9,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Roboto,sans-serif;padding:0 16px 24px;max-width:520px;margin-inline:auto}
 h1{font-size:22px;margin:16px 0 12px}
 nav{display:flex;gap:6px;background:var(--line);padding:4px;border-radius:14px;position:sticky;top:8px;z-index:1}
-nav button{flex:1;background:transparent;color:var(--muted);padding:0 4px}
+nav button{flex:1 1 auto;background:transparent;color:var(--muted);padding:0 2px;font-size:14px}
 nav button.on{background:var(--card);color:var(--ink)}
 button{font:700 15px system-ui,Roboto,sans-serif;border:0;border-radius:11px;min-height:42px;padding:0 14px;background:var(--blue);color:#fff;cursor:pointer}
 button:focus-visible{outline:3px solid var(--orange)}
@@ -23,14 +23,19 @@ button:focus-visible{outline:3px solid var(--orange)}
 .row small{display:block;font-weight:400;color:var(--muted)}
 input{width:100%;font:16px system-ui;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:var(--card);color:var(--ink)}
 .empty{text-align:center;color:var(--muted);padding:32px 8px}
+details{background:var(--card);border-radius:16px;margin-top:8px;padding:0 14px}
+summary{font-weight:700;padding:14px 0;cursor:pointer}
+details ol,details ul{margin:0;padding:0 0 14px 20px}
+details li{margin-bottom:8px}
 #demo{font-size:13px;color:var(--muted);margin:12px 0 0}
 </style>
-<h1>Ứng dụng kép</h1>
+<h1>Du UDkep</h1>
 <p id="demo" hidden>Bản xem trước: dữ liệu mẫu, nút bấm chỉ mô phỏng.</p>
 <nav>
   <button data-tab="clones">Bản sao</button>
   <button data-tab="apps">Thêm app</button>
   <button data-tab="history">Lịch sử</button>
+  <button data-tab="guide">Hướng dẫn</button>
 </nav>
 <div id="banner"></div>
 <div id="view"></div>
@@ -57,12 +62,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COLORS={Facebook:'#1877f2',Zalo:'#0068ff',Messenger:'#a033ff',TikTok:'#111'};
 const pic=a=>a.icon?`<img src="${a.icon}" alt="">`:`<span class="ph" style="background:${COLORS[a.name]||'#64748b'}">${esc(a.name[0])}</span>`;
 const WHAT={setup:'Tạo',clone:'Yêu cầu nhân bản',open:'Mở bản sao',remove:'Yêu cầu xóa bản sao',play:'Mở',wipe:'Yêu cầu xóa'};
+const GUIDE=[["1. Du UDkep dùng để làm gì?", "ul", ["Tạo thêm một bản của ứng dụng để đăng nhập <b>tài khoản thứ hai</b> (Facebook, Zalo, game…).", "Bản sao có dữ liệu riêng, không lẫn với app đang dùng.", "Mỗi app chỉ có một bản sao."]], ["2. Tạo hồ sơ (làm một lần)", "ol", ["Bấm <b>Tạo hồ sơ</b>.", "Đọc thông báo của Android rồi đồng ý.", "Chờ máy thiết lập xong, sau đó mở lại Du UDkep. Các nút <b>Nhân bản</b> sẽ sáng lên."]], ["3. Nhân bản một ứng dụng", "ol", ["Vào <b>Thêm app</b>, gõ tên app vào ô tìm kiếm.", "Bấm <b>Nhân bản</b>.", "Nếu Android hỏi quyền <b>cài ứng dụng không xác định</b> thì cho phép, rồi xác nhận <b>Cài đặt</b>.", "Chờ thông báo đã tạo bản sao. Nếu chưa thấy, bấm Nhân bản lại."]], ["4. Mở và đăng nhập bản sao", "ol", ["Vào <b>Bản sao</b>, bấm <b>Mở</b>.", "Đăng nhập tài khoản thứ hai.", "Bạn cũng có thể mở từ danh sách ứng dụng của máy: biểu tượng có <b>chiếc cặp nhỏ</b> là bản sao."]], ["5. Tải app từ CH Play bản sao", "ol", ["Vào <b>Bản sao</b>, bấm <b>Mở CH Play bản sao</b>.", "Đăng nhập Google rồi tải app như bình thường.", "Dùng cách này khi nhân bản trực tiếp bị lỗi."]], ["6. Gọi điện, mạng và thông báo", "ul", ["Bản sao dùng chung Wi-Fi, 4G và SIM của máy, không tạo thêm số điện thoại mới.", "Bản sao xin quyền riêng: cho phép micro, máy ảnh, thông báo khi được hỏi.", "Nếu thông báo đến chậm, vào Cài đặt pin và cho bản sao chạy nền."]], ["7. Xóa bản sao", "ul", ["Bấm <b>Xóa</b> cạnh app để xóa một bản sao. App gốc không bị ảnh hưởng.", "Với app có sẵn của máy, bản sao chỉ được ẩn đi.", "<b>Xóa tất cả</b> sẽ xóa mọi bản sao cùng tài khoản và dữ liệu trong đó, không lấy lại được."]], ["8. Xem lịch sử", "ul", ["Tab <b>Lịch sử</b> ghi lại lúc bạn yêu cầu nhân bản, mở, xóa trong Du UDkep.", "Lịch sử không gồm nhật ký cuộc gọi hay nội dung trong các app."]], ["9. Gặp lỗi thì làm gì?", "ul", ["<b>Nút Nhân bản bị mờ:</b> chưa tạo hồ sơ, xem mục 2.", "<b>Không mở được bản sao:</b> bật lại <b>Ứng dụng công việc</b> trong bảng cài đặt nhanh hoặc ở danh sách ứng dụng.", "<b>Ngân hàng, ví điện tử, một số game:</b> có thể từ chối chạy trong bản sao.", "<b>Máy không cho tạo hồ sơ:</b> có thể máy đã có hồ sơ công việc khác hoặc hãng chặn tính năng này."]], ["10. Gỡ hoặc cài lại Du UDkep", "ol", ["Vào <b>Bản sao</b>, bấm <b>Xóa tất cả</b> trước.", "Sau đó mới gỡ Du UDkep.", "Nếu đã gỡ trước, vào Cài đặt, tìm <b>hồ sơ công việc</b> và xóa hồ sơ."]]];
 const view=document.getElementById('view'), banner=document.getElementById('banner');
 function refresh(){ data=JSON.parse(api.state()); draw(); }
 function draw(){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   if(data.error){banner.innerHTML='';view.innerHTML=`<p class="empty">Lỗi: ${esc(data.error)}</p>`;return}
-  if(data.inProfile){banner.innerHTML='<div class="card"><p>Đây là bản nằm trong hồ sơ Bản sao. Hãy mở app Ứng dụng kép ở màn hình chính để quản lý.</p></div>';view.innerHTML='';return}
+  if(data.inProfile){banner.innerHTML='<div class="card"><p>Đây là bản nằm trong hồ sơ Bản sao. Hãy mở app Du UDkep ở màn hình chính để quản lý.</p></div>';view.innerHTML='';return}
   banner.innerHTML=data.hasProfile?'':data.canCreate
     ?'<div class="card"><b>Bước 1: tạo hồ sơ bản sao</b><p>Android sẽ hỏi bạn đồng ý tạo hồ sơ công việc. Chỉ làm một lần.</p><button data-do="setup">Tạo hồ sơ</button></div>'
     :'<div class="card"><b>Máy này chưa tạo được hồ sơ</b><p>Máy đã chặn hồ sơ công việc, hoặc đang có một hồ sơ công việc khác.</p></div>';
@@ -79,6 +85,8 @@ function draw(){
       .sort((a,b)=>a.name.localeCompare(b.name,'vi')).map(a=>`<div class="row">${pic(a)}<div class="t">${esc(a.name)}</div>
       ${a.cloned?'<button class="ghost" disabled>Đã có</button>':`<button data-do="cloneApp" data-pkg="${esc(a.pkg)}" ${data.hasProfile?'':'disabled style="opacity:.45"'}>Nhân bản</button>`}</div>`).join('')||'<p class="empty">Không tìm thấy.</p>'};
     list(); document.getElementById('q').oninput=e=>{q=e.target.value;list()};
+  }else if(tab==='guide'){
+    view.innerHTML=GUIDE.map(([t,k,items],i)=>`<details ${i?'':'open'}><summary>${t}</summary><${k}>${items.map(x=>`<li>${x}</li>`).join('')}</${k}></details>`).join('');
   }else{
     view.innerHTML=(data.history.map(h=>`<div class="row"><div class="t">${esc(WHAT[h.a]||h.a)}: ${esc(h.n)}<small>${new Date(h.t).toLocaleString('vi-VN')}</small></div></div>`).join('')
       ||'<p class="empty">Chưa có lịch sử.</p>')+(data.history.length?'<div class="card"><button class="ghost" data-do="clearHistory">Xóa lịch sử</button></div>':'');
