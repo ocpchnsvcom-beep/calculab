@@ -15,6 +15,20 @@ Object.assign(ICONS, {
   gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'
 });
 let openPanel = null;
+const KEY_ICONS = {
+  '⇧': '<path d="M12 3 3 12h5v8h8v-8h5z"/>',
+  '⇪': '<path d="M12 2 3 11h5v6h8v-6h5z" fill="currentColor"/><path d="M8 21h8"/>',
+  '⌫': '<path d="M8 5h13v14H8l-6-7z"/><path d="m11 9 6 6M17 9l-6 6"/>',
+  '↵': '<path d="M20 5v6a3 3 0 0 1-3 3H5M10 9l-5 5 5 5"/>'
+};
+function bigKeys() {
+  for (const k of kb.querySelectorAll('.k.f')) {
+    const name = k.textContent;
+    if (!KEY_ICONS[name]) continue;
+    k.ariaLabel = name === '↵' ? 'Xuống dòng' : name === '⌫' ? 'Xóa' : 'Chữ hoa';
+    k.innerHTML = `<svg class="key-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${KEY_ICONS[name]}</svg>`;
+  }
+}
 
 function applyLook() {
   const s = document.documentElement.style, t = THEMES[look.theme] || THEMES.auto;
@@ -70,6 +84,7 @@ const numberRow = () => el('div', { className: 'kr' }, ...[...'1234567890'].map(
 const baseDraw = draw;
 draw = () => {
   baseDraw();
+  bigKeys();
   const tools = kb.querySelector('#tools');
   const [mic, globe, clip] = tools.children;
   const extra = HOST.tools.map(i => tools.children[i]);
