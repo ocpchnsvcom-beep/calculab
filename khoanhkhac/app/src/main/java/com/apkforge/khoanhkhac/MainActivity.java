@@ -35,6 +35,7 @@ import org.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
@@ -45,6 +46,8 @@ public class MainActivity extends Activity {
     private static final String HOST = "app.local";
     private static final int REQ_READ = 1;
     private static final int REQ_DELETE = 2;
+    private static final int REQ_WRITE = 3;
+    private Runnable pendingWrite;
     private WebView web;
     private final Map<Long, Boolean> isVideo = new ConcurrentHashMap<>();
     private List<Long> deleting = new ArrayList<>();
@@ -193,6 +196,12 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onActivityResult(int request, int result, Intent data) {
+        if (request == REQ_WRITE) {
+            Runnable op = pendingWrite;
+            pendingWrite = null;
+            if (result == RESULT_OK && op != null) op.run();
+            return;
+        }
         if (request != REQ_DELETE || result != RESULT_OK) return;
         if (retryDelete) {
             deleteMedia(deleting);
@@ -201,12 +210,143 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void done(String message) {
+        js("window.opDone && window.opDone(" + JSONObject.quote(message) + ")");
+    }
+
+    /** Sửa tệp do app khác tạo ra thì Android phải hỏi người dùng trước. */
+    private void withWriteAccess(List<Long> ids, Runnable op) {
+        if (Build.VERSION.SDK_INT < 30) {
+            op.run();
+            return;
+        }
+        try {
+            List<Uri> uris = new ArrayList<>();
+            for (long id : ids) uris.add(uriOf(id));
+            pendingWrite = op;
+            startIntentSenderForResult(MediaStore.createWriteRequest(getContentResolver(), uris).getIntentSender(),
+                    REQ_WRITE, null, 0, 0, 0);
+        } catch (Exception e) {
+            done("Không xin được quyền sửa");
+        }
+    }
+
+    private void updateEach(List<Long> ids, ContentValues values, String success) {
+        try {
+            for (long id : ids) getContentResolver().update(uriOf(id), values, null, null);
+            done(success);
+        } catch (RecoverableSecurityException e) {
+            // Android 10 hỏi quyền từng tệp một, được phép thì làm lại.
+            pendingWrite = () -> updateEach(ids, values, success);
+            try {
+                startIntentSenderForResult(e.getUserAction().getActionIntent().getIntentSender(),
+                        REQ_WRITE, null, 0, 0, 0);
+            } catch (IntentSender.SendIntentException x) {
+                done("Không xin được quyền sửa");
+            }
+        } catch (Exception e) {
+            done("Máy không cho phép thay đổi ở thư mục này");
+        }
+    }
+
+    /** Ảnh chỉ được nằm trong Pictures hoặc DCIM, video thêm Movies. */
+    private static String folderFor(boolean video, String wanted) {
+        if (wanted.startsWith("Pictures/") || wanted.startsWith("DCIM/")
+                || (video && wanted.startsWith("Movies/"))) return wanted;
+        String trimmed = wanted.endsWith("/") ? wanted.substring(0, wanted.length() - 1) : wanted;
+        return "Pictures/" + trimmed.substring(trimmed.lastIndexOf('/') + 1) + "/";
+    }
+
+    private void copyMedia(List<Long> ids, String folder) {
+        new Thread(() -> {
+            ContentResolver resolver = getContentResolver();
+            int ok = 0;
+            for (long id : ids) {
+                boolean video = Boolean.TRUE.equals(isVideo.get(id));
+                Uri target = null;
+                try (Cursor c = resolver.query(uriOf(id),
+                        new String[]{"_display_name", "mime_type", "datetaken"}, null, null, null)) {
+                    if (c == null || !c.moveToFirst()) continue;
+                    ContentValues values = new ContentValues();
+                    values.put("_display_name", c.getString(0));
+                    values.put("mime_type", c.getString(1));
+                    if (c.getLong(2) > 0) values.put("datetaken", c.getLong(2));
+                    values.put("relative_path", folderFor(video, folder));
+                    values.put("is_pending", 1);
+                    target = resolver.insert(video ? MediaStore.Video.Media.EXTERNAL_CONTENT_URI
+                            : MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+                    try (InputStream in = resolver.openInputStream(uriOf(id));
+                         OutputStream out = resolver.openOutputStream(target)) {
+                        byte[] buffer = new byte[65536];
+                        for (int n; (n = in.read(buffer)) > 0; ) out.write(buffer, 0, n);
+                    }
+                    ContentValues ready = new ContentValues();
+                    ready.put("is_pending", 0);
+                    resolver.update(target, ready, null, null);
+                    ok++;
+                } catch (Exception e) {
+                    if (target != null) resolver.delete(target, null, null);
+                }
+            }
+            done("Đã sao chép " + ok + "/" + ids.size() + " mục");
+        }).start();
+    }
+
+    private static List<Long> parseIds(String ids) {
+        List<Long> list = new ArrayList<>();
+        for (String id : ids.split(",")) list.add(Long.parseLong(id));
+        return list;
+    }
+
     private class Bridge {
+        @JavascriptInterface
+        public void copy(String ids, String folder) {
+            copyMedia(parseIds(ids), folder);
+        }
+
+        @JavascriptInterface
+        public void move(String ids, String folder) {
+            List<Long> list = parseIds(ids);
+            runOnUiThread(() -> {
+                boolean video = false;
+                for (long id : list) video |= Boolean.TRUE.equals(isVideo.get(id));
+                boolean image = false;
+                for (long id : list) image |= !Boolean.TRUE.equals(isVideo.get(id));
+                ContentValues values = new ContentValues();
+                values.put("relative_path", folderFor(video && !image, folder));
+                withWriteAccess(list, () -> updateEach(list, values, "Đã chuyển " + list.size() + " mục"));
+            });
+        }
+
+        @JavascriptInterface
+        public void rename(String id, String name) {
+            List<Long> list = parseIds(id);
+            ContentValues values = new ContentValues();
+            values.put("_display_name", name);
+            runOnUiThread(() -> withWriteAccess(list, () -> updateEach(list, values, "Đã đổi tên")));
+        }
+
+        @JavascriptInterface
+        public void wallpaper(String id) {
+            long value = Long.parseLong(id);
+            runOnUiThread(() -> {
+                try {
+                    Intent intent = new Intent(Intent.ACTION_ATTACH_DATA);
+                    intent.setDataAndType(uriOf(value), "image/*");
+                    intent.putExtra("mimeType", "image/*");
+                    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    startActivity(Intent.createChooser(intent, "Đặt làm"));
+                } catch (Exception e) {
+                    js("toast('Máy không hỗ trợ đặt hình nền từ đây')");
+                }
+            });
+        }
+
         @JavascriptInterface
         public String list() {
             JSONArray items = new JSONArray();
             String[] columns = {"_id", "_display_name", "datetaken", "date_modified", "_size",
-                    "bucket_display_name", "media_type"};
+                    "bucket_display_name", "media_type", "relative_path", "duration"};
             try (Cursor c = getContentResolver().query(MediaStore.Files.getContentUri("external"), columns,
                     "media_type IN (1,3)", null, "date_modified DESC")) {
                 while (c != null && c.moveToNext()) {
@@ -226,6 +366,8 @@ public class MainActivity extends Activity {
                     item.put("size", c.getLong(4));
                     item.put("album", album);
                     item.put("video", video);
+                    item.put("dur", video ? c.getLong(8) : 0);
+                    item.put("path", c.getString(7) == null ? "" : c.getString(7));
                     items.put(item);
                 }
             } catch (Exception ignored) {
@@ -261,7 +403,7 @@ public class MainActivity extends Activity {
         public void share(String ids) {
             String[] parts = ids.split(",");
             if (parts.length == 1) {
-                open(Long.parseLong(parts[0]), true);
+                open(Long.parseLong(parts[0]));
                 return;
             }
             ArrayList<Uri> uris = new ArrayList<>();
@@ -291,25 +433,27 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void play(String id) {
-            open(Long.parseLong(id), false);
+        public void play(String id, String ids) {
+            long value = Long.parseLong(id);
+            List<Long> all = parseIds(ids);
+            String[] list = new String[all.size()];
+            for (int i = 0; i < list.length; i++) list[i] = uriOf(all.get(i)).toString();
+            int index = Math.max(0, all.indexOf(value));
+            runOnUiThread(() -> startActivity(new Intent(MainActivity.this, VideoActivity.class)
+                    .setData(uriOf(value)).putExtra("list", list).putExtra("index", index)));
         }
 
-        private void open(long id, boolean share) {
+        private void open(long id) {
             runOnUiThread(() -> {
                 try {
                     String type = Boolean.TRUE.equals(isVideo.get(id)) ? "video/*" : "image/*";
-                    Intent intent = new Intent(share ? Intent.ACTION_SEND : Intent.ACTION_VIEW);
-                    if (share) {
-                        intent.setType(type);
-                        intent.putExtra(Intent.EXTRA_STREAM, uriOf(id));
-                    } else {
-                        intent.setDataAndType(uriOf(id), type);
-                    }
+                    Intent intent = new Intent(Intent.ACTION_SEND);
+                    intent.setType(type);
+                    intent.putExtra(Intent.EXTRA_STREAM, uriOf(id));
                     intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    startActivity(share ? Intent.createChooser(intent, "Chia sẻ") : intent);
+                    startActivity(Intent.createChooser(intent, "Chia sẻ"));
                 } catch (Exception e) {
-                    js("toast('Không mở được')");
+                    js("toast('Không chia sẻ được')");
                 }
             });
         }
